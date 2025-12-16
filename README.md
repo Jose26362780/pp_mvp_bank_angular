@@ -1,6 +1,40 @@
+
+# 🚀 Mini Sistema Bancário - Angular 20 (Standalone)
+
+Documentação técnica do MVP de sistema bancário focado em performance com **Signals** e **Standalone Components**.
+
+## 🧩 1. Arquitetura de Pastas (Implementada)
+
+```text
+src/
+ ├── app/
+ │    ├── core/                 # Singleton: Services e Lógica Global
+ │    │     ├── guards/         # auth.guard.ts
+ │    │     ├── models/         # user.model.ts, transaction.model.ts
+ │    │     └── services/       # auth.service.ts, account.service.ts
+ │    │
+ │    ├── features/             # Módulos de Funcionalidades (Páginas)
+ │    │     ├── auth/           # Login
+ │    │     ├── dashboard/      # Resumo da conta
+ │    │     ├── operations/     # Depósito, Saque e Transferência
+ │    │     └── statement/      # Extrato detalhado
+ │    │
+ │    ├── shared/               # Recursos Compartilhados
+ │    │     ├── components/     # UI Kit (Navbar, Alerts)
+ │    │     └── pipes/          # currency-br.pipe.ts
+ │    │
+ │    ├── app.config.ts         # Configurações globais (Providers)
+ │    ├── app.routes.ts         # Definição de rotas lazy-loading
+ │    └── app.component.ts      # Template base
+```
+
 # PpMvpBankAngular
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
+
+
+
+
 
 ## Development server
 
