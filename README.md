@@ -46,134 +46,40 @@ src/
     │   └── system-bank/                               # Feature responsável pelo sistema bancário.
     │
     │       ├── pages/                             # Páginas da aplicação.
-    │       │                                       # Representam as rotas acessadas pelo usuário
-    │       │                                       # e organizam os Containers da interface.
     │       │
-    │       │   ├── dashboard/
-    │       │   │   ├── dashboard.page.ts          # Lógica da página Dashboard.
-    │       │   │   ├── dashboard.page.html        # Template da Dashboard.
-    │       │   │   ├── dashboard.page.scss        # Estilos da Dashboard.
-    │       │   │   └── dashboard.page.spec.ts     # Testes unitários.
-    │       │   │
-    │       │   ├── deposit/
-    │       │   │   ├── deposit.page.ts            # Página de depósito.
-    │       │   │   ├── deposit.page.html
-    │       │   │   ├── deposit.page.scss
-    │       │   │   └── deposit.page.spec.ts
-    │       │   │
-    │       │   ├── withdraw/
-    │       │   │   ├── withdraw.page.ts           # Página de saque.
-    │       │   │   ├── withdraw.page.html
-    │       │   │   ├── withdraw.page.scss
-    │       │   │   └── withdraw.page.spec.ts
-    │       │   │
-    │       │   ├── transfer/
-    │       │   │   ├── transfer.page.ts           # Página de transferência.
-    │       │   │   ├── transfer.page.html
-    │       │   │   ├── transfer.page.scss
-    │       │   │   └── transfer.page.spec.ts
-    │       │   │
-    │       │   └── statement/
-    │       │       ├── statement.page.ts          # Página do extrato.
-    │       │       ├── statement.page.html
-    │       │       ├── statement.page.scss
-    │       │       └── statement.page.spec.ts
+    │       │   ├── dashboard/                     # Lógica da página Dashboard.
+    │       │   ├── deposit/                       # Página de depósito.
+    │       │   ├── withdraw/                      # Página de saque.
+    │       │   ├── transfer/                      # Página de transferência.
+    │       │   └── statement/                     # Página do extrato.
     │       │
     │       ├── containers/                        # Componentes inteligentes (Smart Components).
     │       │                                       # Fazem a comunicação entre a interface
     │       │                                       # e os Services.
     │       │
     │       │   ├── dashboard-container/
-    │       │   │   ├── dashboard-container.component.ts
-    │       │   │   ├── dashboard-container.component.html
-    │       │   │   ├── dashboard-container.component.scss
-    │       │   │   └── dashboard-container.component.spec.ts
-    │       │   │
     │       │   ├── operation-container/
-    │       │   │   ├── operation-container.component.ts
-    │       │   │   ├── operation-container.component.html
-    │       │   │   ├── operation-container.component.scss
-    │       │   │   └── operation-container.component.spec.ts
-    │       │   │
     │       │   └── statement-container/
-    │       │       ├── statement-container.component.ts
-    │       │       ├── statement-container.component.html
-    │       │       ├── statement-container.component.scss
-    │       │       └── statement-container.component.spec.ts
     │       │
     │       └── components/                        # Componentes de apresentação.
     │                                               # Apenas exibem dados e emitem eventos.
     │
     │           ├── account-card/
-    │           │   ├── account-card.component.ts
-    │           │   ├── account-card.component.html
-    │           │   ├── account-card.component.scss
-    │           │   └── account-card.component.spec.ts
-    │           │
     │           ├── balance-card/
-    │           │   ├── balance-card.component.ts
-    │           │   ├── balance-card.component.html
-    │           │   ├── balance-card.component.scss
-    │           │   └── balance-card.component.spec.ts
-    │           │
     │           ├── operation-form/
-    │           │   ├── operation-form.component.ts
-    │           │   ├── operation-form.component.html
-    │           │   ├── operation-form.component.scss
-    │           │   └── operation-form.component.spec.ts
-    │           │
     │           ├── quick-actions/
-    │           │   ├── quick-actions.component.ts
-    │           │   ├── quick-actions.component.html
-    │           │   ├── quick-actions.component.scss
-    │           │   └── quick-actions.component.spec.ts
-    │           │
     │           ├── statement-table/
-    │           │   ├── statement-table.component.ts
-    │           │   ├── statement-table.component.html
-    │           │   ├── statement-table.component.scss
-    │           │   └── statement-table.component.spec.ts
-    │           │
     │           └── transaction-item/
-    │               ├── transaction-item.component.ts
-    │               ├── transaction-item.component.html
-    │               ├── transaction-item.component.scss
-    │               └── transaction-item.component.spec.ts
-    │
     │
     ├── shared/                                    # Recursos reutilizáveis em toda a aplicação.
     │
     │   ├── components/
     │   │
     │   │   ├── button/
-    │   │   │   ├── button.component.ts
-    │   │   │   ├── button.component.html
-    │   │   │   ├── button.component.scss
-    │   │   │   └── button.component.spec.ts
-    │   │   │
     │   │   ├── input/
-    │   │   │   ├── input.component.ts
-    │   │   │   ├── input.component.html
-    │   │   │   ├── input.component.scss
-    │   │   │   └── input.component.spec.ts
-    │   │   │
     │   │   ├── modal/
-    │   │   │   ├── modal.component.ts
-    │   │   │   ├── modal.component.html
-    │   │   │   ├── modal.component.scss
-    │   │   │   └── modal.component.spec.ts
-    │   │   │
     │   │   ├── loading/
-    │   │   │   ├── loading.component.ts
-    │   │   │   ├── loading.component.html
-    │   │   │   ├── loading.component.scss
-    │   │   │   └── loading.component.spec.ts
-    │   │   │
     │   │   └── navbar/
-    │   │       ├── navbar.component.ts
-    │   │       ├── navbar.component.html
-    │   │       ├── navbar.component.scss
-    │   │       └── navbar.component.spec.ts
     │   │
     │   └── pipes/
     │       └── currency-br.pipe.ts                # Pipe responsável pela formatação
