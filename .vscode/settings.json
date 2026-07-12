@@ -9,14 +9,14 @@
   "editor.minimap.enabled": false,
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
-  "files.autoSave": "afterDelay",
+  "files.autoSave": "off",
 
   // explorer
   "explorer.compactFolders": false,
 
   // workbench
   "workbench.editor.enablePreview": false,
-  "workbench.iconTheme": "symbols",
+  "workbench.iconTheme": "helium-icon-theme",
   "workbench.colorTheme": "Omni",
 
   "workbench.editor.labelFormat": "short",
@@ -30,8 +30,8 @@
     "mdx": "jsx"
   },
 
-  // Biome
-  "editor.defaultFormatter": "biomejs.biome",
+  // Prettier
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
 
   // terminal
   "terminal.integrated.fontSize": 16,
@@ -40,5 +40,5 @@
       "source": "Git Bash"
     }
   },
-  "terminal.integrated.defaultProfile.windows": "Git Bash"
+  "terminal.integrated.defaultProfile.windows": "Command Prompt"
 }
