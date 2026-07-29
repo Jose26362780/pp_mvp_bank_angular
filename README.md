@@ -7,46 +7,29 @@ Documentação técnica do MVP de sistema bancário focado em performance com **
 ```text
 src/
 └── app/
-    │
+    |
     ├── core/                                      # Infraestrutura compartilhada da aplicação.
-    │                                               # Contém modelos, serviços e a simulação da API.
-    │
-    │   ├── mock/                                  # Simula um backend durante o desenvolvimento.
-    │   │                                           # Permite desenvolver sem depender de uma API real.
-    │   │
-    │   │   ├── account.mock.ts                    # Dados simulados da conta bancária.
-    │   │   ├── statement.mock.ts                  # Dados simulados do extrato bancário.
-    │   │   ├── transaction.mock.ts                # Dados simulados das movimentações.
-    │   │   └── user.mock.ts                       # Dados simulados do usuário.
-    │   │
-    │   ├── models/                                # Modelos compartilhados entre toda a aplicação.
-    │   │
-    │   │   ├── account.model.ts                  # Estrutura dos dados da conta.
-    │   │   ├── statement.model.ts                # Estrutura dos dados do extrato.
-    │   │   ├── transaction.model.ts              # Estrutura das transações.
-    │   │   └── user.model.ts                     # Estrutura dos dados do usuário.
-    │   │
-    │   └── services/                              # Serviços responsáveis pela infraestrutura
-    │                                               # e regras de negócio da aplicação.
-    │
-    │       ├── api.service.ts                     # Responsável por acessar os dados da aplicação.
-    │       │                                       # Atualmente consome os arquivos Mock.
-    │       │                                       # Futuramente poderá consumir uma API REST.
-    │       │
-    │       ├── banking.service.ts                 # Centraliza todas as regras de negócio.
-    │       │                                       # Realiza depósitos, saques,
-    │       │                                       # transferências e consulta saldo/extrato.
-    │       │
-    │       └── storage.service.ts                 # Abstrai o LocalStorage e SessionStorage
-    │                                               # para persistência local da aplicação.
-    │
-    │
-    ├── features/                                  # Funcionalidades organizadas por domínio.
+    |   |
+    │   ├── mock/                                  # Dados simulados para desenvolvimento.
+    │   │   |
+    │   │   ├── account.ts                         # Dados simulados da conta bancária.
+    │   │   ├── statement.ts                       # Dados simulados do extrato bancário.
+    │   │   ├── transaction.ts                     # Dados simulados das movimentações.
+    │   │   └── user.ts                            # Dados simulados do usuário.
     │   |
-    │   └── system-bank/                               # Feature responsável pelo sistema bancário.
-    │
-    │       ├── pages/                             # Páginas da aplicação.
+    │   └── api/                              # Simula as requisições para a API.
+    │       |
+    │       ├── account.service.ts                 # Requisição HTTP da conta bancária.
+    │       ├── statement.service.ts               # Requisição HTTP do extrato bancário.
+    │       ├── transaction.service.ts             # Requisição HTTP das movimentações.
+    │       └── user.mock.service.ts               # Requisição HTTP do usuário.
+    |
+    ├── features/                                  # Funcionalidades organizadas por domínio.
+    |   |
+    │   └── system-bank/                           # Feature responsável pelo sistema bancário.
     │       │
+    │       ├── pages/                             # Páginas da aplicação.
+    │       │   |
     │       │   ├── dashboard/                     # Lógica da página Dashboard.
     │       │   ├── deposit/                       # Página de depósito.
     │       │   ├── withdraw/                      # Página de saque.
@@ -54,27 +37,26 @@ src/
     │       │   └── statement/                     # Página do extrato.
     │       │
     │       ├── containers/                        # Componentes inteligentes (Smart Components).
-    │       │                                       # Fazem a comunicação entre a interface
-    │       │                                       # e os Services.
-    │       │
+    │       │   |
     │       │   ├── dashboard-container/
     │       │   ├── operation-container/
     │       │   └── statement-container/
     │       │
-    │       └── components/                        # Componentes de apresentação.
-    │                                               # Apenas exibem dados e emitem eventos.
-    │
-    │           ├── account-card/
-    │           ├── balance-card/
-    │           ├── operation-form/
-    │           ├── quick-actions/
-    │           ├── statement-table/
-    │           └── transaction-item/
-    │
+    │       ├── components/                        # Componentes de apresentação.
+    │       |    │
+    │       |    ├── account-card/
+    │       |    ├── balance-card/
+    │       |    ├── operation-form/
+    │       |    ├── quick-actions/
+    │       |    ├── statement-table/
+    │       |    └── transaction-item/
+    |       |
+    |       └── system-bank.routes.ts             # Rotas da feature
+    |
     ├── shared/                                    # Recursos reutilizáveis em toda a aplicação.
-    │
+    |   |
     │   ├── components/
-    │   │
+    │   │   |
     │   │   ├── button/
     │   │   ├── input/
     │   │   ├── modal/
@@ -82,20 +64,15 @@ src/
     │   │   └── navbar/
     │   │
     │   └── pipes/
-    │       └── currency-br.pipe.ts                # Pipe responsável pela formatação
-    │                                               # de valores monetários.
-    │
-    ├── app.component.ts                           # Componente raiz da aplicação.
-    ├── app.component.html                         # Template principal.
-    ├── app.component.scss                         # Estilos globais do componente raiz.
-    ├── app.component.spec.ts                      # Testes do componente raiz.
-    │
-    ├── app.config.ts                              # Configuração global da aplicação.
-    │                                               # Registro de Providers e serviços.
-    │
-    ├── app.routes.ts                              # Configuração das rotas da aplicação.
-    │
-    └── main.ts                                    # Ponto de inicialização da aplicação Angular.
+    │       │
+    │       └── currency-br.pipe.ts                # Pipe responsável pela formatação de valores monetários.
+    |
+    ├── app.component.ts
+    ├── app.component.html
+    ├── app.component.scss
+    ├── app.config.ts
+    ├── app.routes.ts                               # Carrega as rotas da aplicação referenciando as rotas Feature
+    └── main.ts
 ```
 
 # PpMvpBankAngular
