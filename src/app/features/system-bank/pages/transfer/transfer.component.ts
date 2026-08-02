@@ -4,8 +4,5 @@ import { Component } from '@angular/core';
   selector: 'app-transfer',
   imports: [],
   templateUrl: './transfer.component.html',
-  styleUrl: './transfer.component.css',
 })
-export class TransferComponent {
-
-}
+export class TransferComponent {}

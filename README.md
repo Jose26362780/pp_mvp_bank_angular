@@ -12,17 +12,17 @@ src/
     |   |
     │   ├── mock/                                  # Dados simulados para desenvolvimento.
     │   │   |
-    │   │   ├── account.ts                         # Dados simulados da conta bancária.
-    │   │   ├── statement.ts                       # Dados simulados do extrato bancário.
-    │   │   ├── transaction.ts                     # Dados simulados das movimentações.
-    │   │   └── user.ts                            # Dados simulados do usuário.
+    │   │   ├── account.json                         # Dados simulados da conta bancária.
+    │   │   ├── statement.json                       # Dados simulados do extrato bancário.
+    │   │   ├── transaction.json                     # Dados simulados das movimentações.
+    │   │   └── user.json                            # Dados simulados do usuário.
     │   |
     │   └── api/                              # Simula as requisições para a API.
     │       |
     │       ├── account.service.ts                 # Requisição HTTP da conta bancária.
     │       ├── statement.service.ts               # Requisição HTTP do extrato bancário.
     │       ├── transaction.service.ts             # Requisição HTTP das movimentações.
-    │       └── user.mock.service.ts               # Requisição HTTP do usuário.
+    │       └── user.service.ts                   # Requisição HTTP do usuário.
     |
     ├── features/                                  # Funcionalidades organizadas por domínio.
     |   |
