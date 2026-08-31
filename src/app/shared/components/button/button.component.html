@@ -1,0 +1,11 @@
+<button
+  hlmBtn
+  [type]="type()"
+  [disabled]="disabled()"
+  [class.w-full]="fullWidth()"
+  [variant]="variant() === 'primary' ? 'default' : variant() === 'danger' ? 'destructive' : 'outline'"
+  class="rounded-xl font-medium"
+  (click)="onClick()"
+>
+  {{ label() }}
+</button>

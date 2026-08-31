@@ -1,0 +1,16 @@
+<hlm-field class="w-full">
+  @if (label()) {
+    <label hlmFieldLabel>{{ label() }}</label>
+  }
+
+  <input
+    hlmInput
+    [type]="type()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [required]="required()"
+    [value]="value"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  />
+</hlm-field>

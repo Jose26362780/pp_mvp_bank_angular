@@ -1,0 +1,20 @@
+@if (visible()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4">
+    <hlm-card class="w-full max-w-lg rounded-2xl shadow-xl">
+      <hlm-card-header class="border-b border-slate-200">
+        <h3 hlmCardTitle class="text-lg font-semibold text-slate-900">{{ title() }}</h3>
+      </hlm-card-header>
+
+      <div hlmCardContent class="text-sm text-slate-600">
+        <ng-content></ng-content>
+      </div>
+
+      @if (showActions()) {
+        <hlm-card-footer class="justify-end gap-2 border-t border-slate-200">
+          <button hlmBtn variant="outline" type="button" (click)="close()">{{ cancelLabel() }}</button>
+          <button hlmBtn type="button" (click)="confirm()">{{ confirmLabel() }}</button>
+        </hlm-card-footer>
+      }
+    </hlm-card>
+  </div>
+}
