@@ -1,1 +1,29 @@
-<p>withdraw works!</p>
+<app-operation-container
+  [loading]="loading()"
+  [accounts]="accounts()"
+  [selectedAccount]="selectedAccount()"
+  [accountMovements]="accountMovements()"
+  [selectedAction]="selectedAction()"
+  [isSubmitting]="isSubmitting()"
+  [initialAction]="selectedAction()"
+  (accountSelected)="onAccountSelected($event)"
+  (quickActionSelected)="onQuickAction($event)"
+  (submitOperation)="onSubmitOperation($event)"
+  (cancelOperation)="onCancelOperation()"
+></app-operation-container>
+
+<app-shared-modal
+  [visible]="isModalOpen()"
+  [title]="selectedAction() ? 'Confirmar ' + (selectedAction() === 'saque' ? 'saque' : selectedAction()) : 'Saque'"
+  [cancelLabel]="'Fechar'"
+  [showActions]="false"
+  (closed)="onCancelOperation()"
+>
+  <app-operation-form
+    [account]="selectedAccount()"
+    [operationType]="selectedAction() ?? 'saque'"
+    [isSubmitting]="isSubmitting()"
+    (submitOperation)="onSubmitOperation($event)"
+    (cancelOperation)="onCancelOperation()"
+  ></app-operation-form>
+</app-shared-modal>

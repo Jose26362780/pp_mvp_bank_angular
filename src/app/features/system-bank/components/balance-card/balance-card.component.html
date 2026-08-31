@@ -1,0 +1,70 @@
+@if (account(); as currentAccount) {
+  <hlm-card class="w-full max-w-md overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_18px_40px_rgba(15,23,42,0.05)]">
+    <div class="bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-600 px-5 pb-6 pt-5 text-white">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[10px] font-medium uppercase tracking-[0.22em] text-emerald-50">Saldo</p>
+          <h3 hlmCardTitle class="mt-2 text-xl font-semibold leading-tight text-white">
+            {{ currentAccount.nomeBanco }}
+          </h3>
+        </div>
+
+        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm">
+          <ng-icon name="lucidePiggyBank" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+
+    <div hlmCardContent class="space-y-4 p-4">
+      <div class="rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+        <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Disponível</p>
+        <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+          {{ balance() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+          <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Saldo total</p>
+          <p class="mt-2 text-sm font-semibold text-slate-800">
+            {{ totalBalance() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+          <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Limite</p>
+          <p class="mt-2 text-sm font-semibold text-slate-800">
+            {{ creditLimit() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+        <div class="mb-2 flex items-center justify-between gap-3">
+          <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Uso do limite</p>
+          <span class="text-xs font-medium text-slate-700">{{ usageRatio() | number: '1.0-0' }}%</span>
+        </div>
+
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+          <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all duration-300" [style.width.%]="usageRatio()"></div>
+        </div>
+      </div>
+    </div>
+
+    <hlm-card-footer class="flex items-center justify-end gap-2 border-t border-slate-200 px-4 py-3">
+      <button hlmBtn variant="outline" type="button" (click)="openDetails()">Ver extrato</button>
+    </hlm-card-footer>
+  </hlm-card>
+} @else {
+  <hlm-empty class="w-full max-w-md rounded-[28px] border border-dashed border-slate-300 bg-slate-50 px-6 py-10">
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideWallet" aria-hidden="true" class="text-slate-400" />
+      </hlm-empty-media>
+      <div hlmEmptyTitle class="text-sm font-medium text-slate-600">Saldo indisponível</div>
+      <p hlmEmptyDescription class="text-xs text-slate-500">
+        Selecione uma conta para visualizar o resumo financeiro.
+      </p>
+    </hlm-empty-header>
+  </hlm-empty>
+}

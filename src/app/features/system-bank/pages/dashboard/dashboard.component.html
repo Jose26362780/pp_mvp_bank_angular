@@ -1,1 +1,27 @@
-<p>dashboard works!</p>
+<app-dashboard-container
+  [loading]="loading()"
+  [accounts]="accounts()"
+  [selectedAccount]="selectedAccount()"
+  [accountMovements]="accountMovements()"
+  [activeAction]="activeAction()"
+  (accountSelected)="onAccountSelected($event)"
+  (quickActionSelected)="onQuickAction($event)"
+  (detailsRequested)="onOpenDetails()"
+></app-dashboard-container>
+
+<app-shared-modal
+  [visible]="isOperationModalOpen()"
+  [title]="modalTitle()"
+  [confirmLabel]="isSubmitting() ? 'Processando...' : 'Confirmar'"
+  [cancelLabel]="'Fechar'"
+  [showActions]="false"
+  (closed)="onOperationCancel()"
+>
+  <app-operation-form
+    [account]="selectedAccount()"
+    [operationType]="activeAction() ?? 'deposito'"
+    [isSubmitting]="isSubmitting()"
+    (submitOperation)="onOperationSubmit($event)"
+    (cancelOperation)="onOperationCancel()"
+  ></app-operation-form>
+</app-shared-modal>

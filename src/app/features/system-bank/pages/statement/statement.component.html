@@ -1,1 +1,11 @@
-<p>statement works!</p>
+<app-statement-container
+  [loading]="loading()"
+  [accounts]="accounts()"
+  [selectedAccount]="selectedAccount()"
+  [statementItems]="statementItems()"
+  [selectedAction]="selectedAction()"
+  [headerTitle]="headerTitle()"
+  [summaryText]="summaryText()"
+  (accountSelected)="onAccountSelected($event)"
+  (quickActionSelected)="onQuickAction($event)"
+></app-statement-container>

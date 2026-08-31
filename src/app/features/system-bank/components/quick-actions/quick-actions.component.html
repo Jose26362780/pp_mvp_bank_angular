@@ -1,0 +1,28 @@
+<hlm-card class="w-full max-w-xl overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
+  <hlm-card-header class="border-b border-slate-200 bg-slate-50 p-4 md:p-5">
+    <p class="text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">Ações rápidas</p>
+    <h3 hlmCardTitle class="mt-2 text-lg font-semibold text-slate-900">Operações frequentes</h3>
+  </hlm-card-header>
+
+  <div hlmCardContent class="p-4 md:p-5">
+    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      @for (action of actions; track action.type) {
+        <button
+          hlmBtn
+          variant="outline"
+          type="button"
+          class="h-24 w-full rounded-[20px] border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm"
+          [disabled]="disabled()"
+          (click)="selectAction(action.type)"
+        >
+          <span class="flex w-full flex-col items-center justify-center gap-2 text-center">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full {{ action.colorClass }} ring-1 ring-inset ring-white/60">
+              <ng-icon [name]="action.icon" aria-hidden="true" />
+            </span>
+            <span class="text-sm font-medium text-slate-800">{{ action.label }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+</hlm-card>

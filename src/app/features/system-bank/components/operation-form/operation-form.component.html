@@ -1,0 +1,118 @@
+@if (account(); as currentAccount) {
+  <hlm-card class="w-full max-w-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+    <div
+      class="-mt-(--card-spacing) bg-gradient-to-r from-indigo-600 to-violet-700 px-4 pb-5 pt-4 text-white"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-indigo-100">Operação</p>
+          <h3 hlmCardTitle class="mt-2 text-lg font-semibold text-white">{{ title() }}</h3>
+        </div>
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm"
+        >
+          <ng-icon name="lucideArrowLeftRight" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+
+    <div hlmCardContent>
+      <p class="mb-4 text-sm text-slate-600">
+        Conta selecionada:
+        <span class="font-semibold text-slate-800">{{ currentAccount.nomeBanco }}</span>
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5">
+        <hlm-field-group>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <hlm-field>
+              <label hlmFieldLabel>Tipo da operação</label>
+              <hlm-select
+                class="w-full"
+                [value]="form.controls.operationType.value"
+                (valueChange)="onOperationTypeChange($event)"
+              >
+                <hlm-select-trigger class="w-full">
+                  <hlm-select-value placeholder="Selecione o tipo" />
+                </hlm-select-trigger>
+                <hlm-select-content hlmSelectPortal>
+                  <hlm-select-group>
+                    <hlm-select-item value="deposito">Depósito</hlm-select-item>
+                    <hlm-select-item value="saque">Saque</hlm-select-item>
+                    <hlm-select-item value="transferencia">Transferência</hlm-select-item>
+                    <hlm-select-item value="pagamento">Pagamento</hlm-select-item>
+                  </hlm-select-group>
+                </hlm-select-content>
+              </hlm-select>
+              <hlm-field-error validator="required">Informe o tipo da operação.</hlm-field-error>
+            </hlm-field>
+
+            <hlm-field>
+              <label hlmFieldLabel for="amount">Valor</label>
+              <input
+                hlmInput
+                id="amount"
+                type="number"
+                min="0.01"
+                step="0.01"
+                formControlName="amount"
+                placeholder="0,00"
+              />
+              <hlm-field-error validator="required">Informe o valor.</hlm-field-error>
+              <hlm-field-error validator="min">O valor deve ser maior que zero.</hlm-field-error>
+            </hlm-field>
+          </div>
+
+          @if (form.controls.operationType.value === 'transferencia') {
+            <hlm-field>
+              <label hlmFieldLabel for="destination">Conta de destino</label>
+              <input
+                hlmInput
+                id="destination"
+                formControlName="destination"
+                placeholder="Ex.: 12345-6"
+              />
+            </hlm-field>
+          }
+
+          <hlm-field>
+            <label hlmFieldLabel for="description">Descrição</label>
+            <textarea
+              hlmTextarea
+              id="description"
+              rows="3"
+              formControlName="description"
+              placeholder="Informe a descrição da operação"
+            ></textarea>
+            <hlm-field-error validator="required">Informe a descrição.</hlm-field-error>
+            <hlm-field-error validator="minlength">
+              A descrição deve ter pelo menos 3 caracteres.
+            </hlm-field-error>
+          </hlm-field>
+        </hlm-field-group>
+
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button hlmBtn variant="outline" type="button" (click)="cancel()">Cancelar</button>
+          <button hlmBtn type="submit" [disabled]="form.invalid || isSubmitting()">
+            {{ buttonLabel() }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </hlm-card>
+} @else {
+  <hlm-empty
+    class="w-full max-w-xl rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10"
+  >
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideCreditCard" aria-hidden="true" class="text-slate-400" />
+      </hlm-empty-media>
+      <div hlmEmptyTitle class="text-sm font-medium text-slate-600">Nenhuma conta selecionada</div>
+      <p hlmEmptyDescription class="text-xs text-slate-500">
+        Escolha uma conta para iniciar uma operação.
+      </p>
+    </hlm-empty-header>
+  </hlm-empty>
+}
