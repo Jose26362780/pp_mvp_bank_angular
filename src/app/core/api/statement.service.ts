@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
-import { Observable, of, map } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable, catchError, map, of } from 'rxjs';
 
 import { extratosMock } from '../mock/statement';
 import { Extrato } from '../models/statement.model';
@@ -8,19 +9,23 @@ import { Extrato } from '../models/statement.model';
   providedIn: 'root',
 })
 export class StatementService {
+  private readonly http = inject(HttpClient);
   private readonly extratos = extratosMock;
 
   getExtratos(): Observable<Extrato[]> {
-    return of(this.extratos);
+    return this.http.get<Extrato[]>('/api/statements').pipe(catchError(() => of(this.extratos)));
   }
 
   getExtratoPorId(id: string): Observable<Extrato | undefined> {
-    return of(this.extratos).pipe(map((extratos) => extratos.find((extrato) => extrato.id === id)));
+    return this.http.get<Extrato[]>(`/api/statements/${id}`).pipe(
+      map((extratos) => (Array.isArray(extratos) ? extratos[0] : extratos)),
+      catchError(() => of(this.extratos.find((extrato) => extrato.id === id))),
+    );
   }
 
   getExtratosPorConta(idConta: string): Observable<Extrato[]> {
-    return of(this.extratos).pipe(
-      map((extratos) => extratos.filter((extrato) => extrato.idConta === idConta)),
+    return this.http.get<Extrato[]>(`/api/accounts/${idConta}/statements`).pipe(
+      catchError(() => of(this.extratos.filter((extrato) => extrato.idConta === idConta))),
     );
   }
 }

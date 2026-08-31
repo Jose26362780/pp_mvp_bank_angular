@@ -11,3 +11,5 @@ export const SYSTEM_BANK_ROUTES: Routes = [
     redirectTo: '',
   },
 ];
+
+export const routes: Routes = SYSTEM_BANK_ROUTES;

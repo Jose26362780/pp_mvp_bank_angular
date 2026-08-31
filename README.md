@@ -1,4 +1,4 @@
-# 🚀 Mini Sistema Bancário - Angular 20 (Standalone)
+# 🚀 Mini Sistema Bancário - Angular 21 (Standalone)
 
 Documentação técnica do MVP de sistema bancário focado em performance com **Signals** e **Standalone Components**.
 
@@ -61,6 +61,7 @@ src/
     │   │   ├── input/
     │   │   ├── modal/
     │   │   ├── loading/
+    |   |   ├── footer
     │   │   └── navbar/
     │   │
     │   └── pipes/
